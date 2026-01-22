@@ -36,7 +36,11 @@ function Pagination({ pagination, onPageChange, onRowsPerPageChange, maxPageButt
     <div style={container}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <div>
-          Mostrando {Math.min(rowsPerPage, totalRows)} de {totalRows}
+          {(() => {
+            const first = totalRows === 0 ? 0 : (currentPage - 1) * rowsPerPage + 1;
+            const last = Math.min(currentPage * rowsPerPage, totalRows);
+            return `Mostrando ${first}–${last} de ${totalRows}`;
+          })()}
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
