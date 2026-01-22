@@ -97,16 +97,21 @@ const container = {
 
 const buttonStyle = {
   padding: '6px 10px',
-  border: '1px solid #ddd',
-  background: '#fff',
+  border: '1px solid var(--color-surface)',
+  background: 'var(--color-background)',
+  color: 'var(--color-text)',
   cursor: 'pointer',
+  borderRadius: 4,
+  fontWeight: 500,
+  fontSize: '1rem',
+  transition: 'background 0.2s, color 0.2s, border 0.2s',
 };
 
 const activeButtonStyle = {
   ...buttonStyle,
-  background: '#007bff',
-  color: '#fff',
-  borderColor: '#007bff',
+  background: 'var(--color-primary)',
+  color: 'var(--color-surface)',
+  borderColor: 'var(--color-primary)',
 };
 
 const dots = { padding: '0 6px' };

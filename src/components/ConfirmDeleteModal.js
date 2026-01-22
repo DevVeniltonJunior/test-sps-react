@@ -27,7 +27,7 @@ function ConfirmDeleteModal({ user, onClose, onConfirm }) {
           <button onClick={onClose} disabled={loading}>
             Cancelar
           </button>
-          <button onClick={handleConfirm} disabled={loading} style={{ background: "#d9534f", color: "#fff" }}>
+          <button onClick={handleConfirm} disabled={loading} className="danger">
             {loading ? "Deletando..." : "Deletar"}
           </button>
         </div>

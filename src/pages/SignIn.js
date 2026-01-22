@@ -77,15 +77,11 @@ function SignIn() {
         )}
 
         <div>
-          <button type="submit" disabled={loading} style={{ padding: '8px 16px' }}>
+          <button type="submit" disabled={loading}>
             {loading ? 'Entrando...' : 'Entrar'}
           </button>
         </div>
       </form>
-
-      <div style={{ marginTop: 16 }}>
-        <Link to="/home">Ir para Home</Link>
-      </div>
     </div>
   );
 }
