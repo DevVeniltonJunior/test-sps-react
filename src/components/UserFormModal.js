@@ -134,12 +134,17 @@ const overlayStyle = {
 };
 
 const modalStyle = {
-  background: "#fff",
-  padding: 20,
-  borderRadius: 6,
-  width: 480,
-  maxWidth: "90%",
-  boxShadow: "0 8px 24px rgba(0,0,0,0.2)",
+  background: "var(--color-background)",
+  color: "var(--color-text)",
+  padding: 28,
+  borderRadius: 10,
+  width: 420,
+  maxWidth: "95%",
+  boxShadow: "0 8px 32px 0 rgba(10,98,208,0.18)",
+  border: "1.5px solid var(--color-surface)",
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "stretch",
 };
 
 export default UserFormModal;

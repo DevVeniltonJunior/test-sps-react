@@ -10,9 +10,17 @@ function getAuthHeaders() {
 }
 
 class UserService {
-  async list() {
+  async list(filters, orderBy, limit, page) {
     const headers = getAuthHeaders();
-    const users = await axios.get(`${API_URL}/users`, { headers });
+    const queryParams = []
+
+    if (filters) queryParams.push(`filter=${filters}`)
+    if (orderBy) queryParams.push(`orderBy=${orderBy}`)
+    if (limit) queryParams.push(`limit=${limit}`)
+    if (page) queryParams.push(`page=${page}`)
+    const queryString = queryParams.length ? `?${queryParams.join('&')}` : '';
+
+    const users = await axios.get(`${API_URL}/users${queryString}`, { headers });
     return users;
   }
 

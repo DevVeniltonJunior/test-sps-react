@@ -8,10 +8,22 @@
 }
 
 body {
-  background: var(--color-background);
+  min-height: 100vh;
+  background: linear-gradient(135deg, #191718 0%, #0A62D0 100%);
   color: var(--color-text);
   margin: 0;
   font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Centralização do container de login */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Botões padrão */
