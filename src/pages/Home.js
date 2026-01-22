@@ -26,6 +26,14 @@ function Home() {
 
   const navigate = useNavigate();
 
+  useEffect(() => {
+    if (!authService.isAuthenticated || !authService.isAuthenticated()) {
+      navigate('/login', { replace: true });
+      return;
+    }
+    // eslint-disable-next-line
+  }, []);
+
   const fetchUsers = async (page = pagination.currentPage, rowsPerPage = pagination.rowsPerPage) => {
     setLoading(true);
     setError(null);
@@ -132,10 +140,10 @@ function Home() {
       <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <h1>SPS REACT TEST</h1>
         <div>
-          <button onClick={handleLogout} style={{ marginRight: 12, padding: '8px 12px', background: '#eee', border: '1px solid #ccc', borderRadius: 4, cursor: 'pointer' }}>
+          <button onClick={handleLogout} style={{ marginRight: 12 }}>
             Logout
           </button>
-          <button onClick={openAdd} style={{ padding: "8px 12px" }}>
+          <button onClick={openAdd}>
             Adicionar Usuário
           </button>
         </div>
@@ -169,7 +177,7 @@ function Home() {
                       <button onClick={() => openEdit(user)} style={{ marginRight: 8 }}>
                         Editar
                       </button>
-                      <button onClick={() => openConfirmDelete(user)} disabled={deletingId === user.id}>
+                      <button onClick={() => openConfirmDelete(user)} disabled={deletingId === user.id} className="danger">
                         {deletingId === user.id ? "Deletando..." : "Deletar"}
                       </button>
                     </td>
