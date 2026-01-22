@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { authService } from "../services/index.js";
 
 function SignIn() {
@@ -87,9 +87,6 @@ function SignIn() {
             {loading ? 'Entrando...' : 'Entrar'}
           </button>
         </form>
-        <div style={{ marginTop: 20 }}>
-          <Link to="/home">Ir para Home</Link>
-        </div>
       </div>
     </div>
   );

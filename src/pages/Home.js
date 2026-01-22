@@ -114,14 +114,8 @@ function Home() {
     setSelectedUser(null);
   };
   const handleSaved = (updated) => {
-    const u = updated?.data || updated;
-    if (!u) return;
-
-    setUsers((prev) => {
-      const exists = prev.some((p) => p.id === u.id);
-      if (exists) return prev.map((p) => (p.id === u.id ? u : p));
-      return [u, ...prev];
-    });
+    // Após salvar, recarrega a lista para atualizar paginação
+    fetchUsers(1, pagination.rowsPerPage);
   };
 
   const openConfirmDelete = (user) => {
@@ -171,22 +165,22 @@ function Home() {
           <div>Nenhum usuário encontrado.</div>
         ) : (
           <>
-            <table style={{ width: "100%", borderCollapse: "collapse" }}>
+            <table>
               <thead>
                 <tr>
-                  <th style={{ textAlign: "left", padding: 8, borderBottom: "1px solid #ddd" }}>ID</th>
-                  <th style={{ textAlign: "left", padding: 8, borderBottom: "1px solid #ddd" }}>Nome</th>
-                  <th style={{ textAlign: "left", padding: 8, borderBottom: "1px solid #ddd" }}>Email</th>
-                  <th style={{ padding: 8, borderBottom: "1px solid #ddd" }}>Ações</th>
+                  <th>ID</th>
+                  <th>Nome</th>
+                  <th>Email</th>
+                  <th>Ações</th>
                 </tr>
               </thead>
               <tbody>
                 {users.map((user) => (
                   <tr key={user.id}>
-                    <td style={{ padding: 8, borderBottom: "1px solid #f0f0f0" }}>{user.id}</td>
-                    <td style={{ padding: 8, borderBottom: "1px solid #f0f0f0" }}>{user.name || user.nome || "-"}</td>
-                    <td style={{ padding: 8, borderBottom: "1px solid #f0f0f0" }}>{user.email || "-"}</td>
-                    <td style={{ padding: 8, borderBottom: "1px solid #f0f0f0", textAlign: "center" }}>
+                    <td data-label="ID">{user.id}</td>
+                    <td data-label="Nome">{user.name || user.nome || "-"}</td>
+                    <td data-label="Email">{user.email || "-"}</td>
+                    <td data-label="Ações" style={{ textAlign: "center" }}>
                       <button onClick={() => openEdit(user)} style={{ marginRight: 8 }}>
                         Editar
                       </button>
