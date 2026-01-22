@@ -38,35 +38,48 @@ function Home() {
     setLoading(true);
     setError(null);
     try {
-      const resp = await userService.list({ page, limit: rowsPerPage });
+      const resp = await userService.list(null, null, rowsPerPage, page);
       const payload = resp?.data ?? resp;
-      let list = [];
-      let total = 0;
-      if (Array.isArray(payload)) {
-        list = payload;
-        total = payload.length;
-      } else if (Array.isArray(payload.data)) {
-        list = payload.data;
-        total = payload.total || payload.data.length;
-      } else if (Array.isArray(payload.users)) {
-        list = payload.users;
-        total = payload.total || payload.users.length;
-      } else if (Array.isArray(payload.rows)) {
-        list = payload.rows;
-        total = payload.count || payload.rows.length;
-      } else if (payload && typeof payload === 'object') {
-        const arrProp = Object.values(payload).find((v) => Array.isArray(v));
-        list = arrProp || [];
-        total = payload.total || list.length;
-      }
-      setUsers(list);
-      setPagination((prev) => ({
-        ...prev,
-        totalRows: total,
-        totalPages: Math.max(1, Math.ceil(total / rowsPerPage)),
-        currentPage: page,
-        rowsPerPage,
-      }));
+      // Esperado: { data: [...], total: number, page: number, limit: number, totalPages: number }
+      setUsers(Array.isArray(payload.data) ? payload.data : []);
+      // Suporte a campos string vindos do backend
+      // Suporte a payload.pagination do backend
+      const pag = payload.pagination || {};
+      setPagination({
+        totalRows: Number(
+          payload.total ||
+          payload.totalRows ||
+          payload.total_rows ||
+          pag.totalRows ||
+          pag.total_rows ||
+          pag.total ||
+          0
+        ),
+        totalPages: Number(
+          payload.totalPages ||
+          payload.total_pages ||
+          pag.totalPages ||
+          pag.total_pages ||
+          pag.total ||
+          1
+        ),
+        currentPage: Number(
+          payload.page ||
+          payload.currentPage ||
+          payload.current_page ||
+          pag.currentPage ||
+          pag.current_page ||
+          1
+        ),
+        rowsPerPage: Number(
+          payload.limit ||
+          payload.rowsPerPage ||
+          payload.rows_per_page ||
+          pag.rowsPerPage ||
+          pag.rows_per_page ||
+          10
+        ),
+      });
     } catch (err) {
       console.error("Erro ao buscar usuários:", err);
       setError("Não foi possível carregar usuários.");
