@@ -85,13 +85,16 @@ function UserFormModal({ user, onClose, onSaved, open = false }) {
           </div>
 
           <div style={{ marginBottom: 8 }}>
-            <label>Type</label>
-            <input
-              type="text"
+            <label>Tipo</label>
+            <select
               value={type}
-              onChange={(e) => setType(e.target.value)}
+              onChange={e => setType(e.target.value)}
               style={{ width: "100%", padding: 8 }}
-            />
+            >
+              <option value="">Selecione...</option>
+              <option value="user">user</option>
+              <option value="admin">admin</option>
+            </select>
           </div>
 
           <div style={{ marginBottom: 8 }}>
