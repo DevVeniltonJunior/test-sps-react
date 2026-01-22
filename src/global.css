@@ -1,15 +1,20 @@
 /* src/global.css */
+
 :root {
-  --color-background: #191718;
-  --color-primary: #0A62D0;
-  --color-secondary: #F3D849;
-  --color-surface: #E0E5E9;
-  --color-text: #E0E5E9;
+  --color-background: #181A20;
+  --color-surface: #23262F;
+  --color-primary: #3B82F6;
+  --color-secondary: #F59E42;
+  --color-accent: #7C3AED;
+  --color-text: #E5E7EB;
+  --color-text-secondary: #A1A1AA;
+  --color-border: #2A2D3A;
+  --color-danger: #EF4444;
 }
 
 body {
   min-height: 100vh;
-  background: linear-gradient(135deg, #191718 0%, #0A62D0 100%);
+  background: linear-gradient(135deg, #181A20 0%, #23262F 100%);
   color: var(--color-text);
   margin: 0;
   font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
@@ -29,7 +34,7 @@ body {
 /* Botões padrão */
 button {
   background: var(--color-primary);
-  color: var(--color-surface);
+  color: #fff;
   border: none;
   border-radius: 4px;
   padding: 8px 16px;
@@ -37,31 +42,30 @@ button {
   font-weight: 500;
   cursor: pointer;
   transition: background 0.2s, color 0.2s, box-shadow 0.2s;
-  box-shadow: 0 1px 2px rgba(10, 98, 208, 0.04);
+  box-shadow: 0 1px 2px rgba(59, 130, 246, 0.08);
 }
 button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 button:hover:not(:disabled), button:focus-visible:not(:disabled) {
-  background: var(--color-secondary);
-  color: var(--color-background);
+  background: var(--color-accent);
+  color: #fff;
 }
 
 /* Botão de perigo (exclusão) */
 button.danger, .btn-danger {
-  background: #d9534f;
+  background: var(--color-danger);
   color: #fff;
 }
 button.danger:hover, .btn-danger:hover {
-  background: #b52a25;
+  background: #b91c1c;
 }
 
-/* Inputs padrão */
 input, select, textarea {
-  background: var(--color-background);
+  background: var(--color-surface);
   color: var(--color-text);
-  border: 1px solid var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 4px;
   padding: 8px;
   font-size: 1rem;
@@ -69,27 +73,28 @@ input, select, textarea {
   margin-bottom: 4px;
   box-sizing: border-box;
   outline: none;
-  transition: border 0.2s;
+  transition: border 0.2s, background 0.2s;
 }
 input:focus, select:focus, textarea:focus {
   border: 1.5px solid var(--color-primary);
+  background: #23262F;
 }
 
 label {
   font-weight: 500;
-  color: var(--color-surface);
+  color: var(--color-text-secondary);
   font-size: 1rem;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  color: var(--color-secondary);
+  color: var(--color-primary);
   font-family: inherit;
   font-weight: 700;
   margin-top: 0;
 }
 
 a {
-  color: var(--color-primary);
+  color: var(--color-accent);
   text-decoration: underline;
   transition: color 0.2s;
 }
