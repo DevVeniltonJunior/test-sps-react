@@ -1,21 +1,37 @@
 import axios from "axios";
+import { Config } from "../config";
+import { authService } from "./AuthService";
+
+const API_URL = Config.API_URL;
+
+function getAuthHeaders() {
+  const token = authService?.getToken?.();
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
 
 class UserService {
   async list() {
-    const users = await axios.get(`${process.env.REACT_APP_SERVER_URL}/users`);
+    const headers = getAuthHeaders();
+    const users = await axios.get(`${API_URL}/users`, { headers });
     return users;
   }
-  async get(id) {
-    throw new Error("Not implemented");
-  }
+
   async create(data) {
-    throw new Error("Not implemented");
+    const headers = { 'Content-Type': 'application/json', ...getAuthHeaders() };
+    const response = await axios.post(`${API_URL}/user`, data, { headers });
+    return response;
   }
+
   async delete(id) {
-    throw new Error("Not implemented");
+    const headers = getAuthHeaders();
+    const response = await axios.delete(`${API_URL}/user/${id}`, { headers });
+    return response;
   }
+
   async update(id, data) {
-    throw new Error("Not implemented");
+    const headers = getAuthHeaders();
+    const response = await axios.put(`${API_URL}/user/${id}`, data, { headers });
+    return response;
   }
 }
 
