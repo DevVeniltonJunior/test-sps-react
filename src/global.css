@@ -1,0 +1,86 @@
+/* src/global.css */
+:root {
+  --color-background: #191718;
+  --color-primary: #0A62D0;
+  --color-secondary: #F3D849;
+  --color-surface: #E0E5E9;
+  --color-text: #E0E5E9;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  margin: 0;
+  font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+}
+
+/* Botões padrão */
+button {
+  background: var(--color-primary);
+  color: var(--color-surface);
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 2px rgba(10, 98, 208, 0.04);
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+button:hover:not(:disabled), button:focus-visible:not(:disabled) {
+  background: var(--color-secondary);
+  color: var(--color-background);
+}
+
+/* Botão de perigo (exclusão) */
+button.danger, .btn-danger {
+  background: #d9534f;
+  color: #fff;
+}
+button.danger:hover, .btn-danger:hover {
+  background: #b52a25;
+}
+
+/* Inputs padrão */
+input, select, textarea {
+  background: var(--color-background);
+  color: var(--color-text);
+  border: 1px solid var(--color-surface);
+  border-radius: 4px;
+  padding: 8px;
+  font-size: 1rem;
+  margin-top: 4px;
+  margin-bottom: 4px;
+  box-sizing: border-box;
+  outline: none;
+  transition: border 0.2s;
+}
+input:focus, select:focus, textarea:focus {
+  border: 1.5px solid var(--color-primary);
+}
+
+label {
+  font-weight: 500;
+  color: var(--color-surface);
+  font-size: 1rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-secondary);
+  font-family: inherit;
+  font-weight: 700;
+  margin-top: 0;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+a:hover {
+  color: var(--color-secondary);
+}
